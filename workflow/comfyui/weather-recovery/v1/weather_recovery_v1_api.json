@@ -1,0 +1,373 @@
+{
+  "10": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Input - Original Wedding Photo"
+    },
+    "inputs": {
+      "image": "weather_recovery/input/source.png"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Input - Approved Couple Protection Mask"
+    },
+    "inputs": {
+      "image": "weather_recovery/masks/couple_protection_mask.png"
+    }
+  },
+  "21": {
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Mask - Couple Protection"
+    },
+    "inputs": {
+      "image": [
+        "20",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "22": {
+    "class_type": "GrowMask",
+    "_meta": {
+      "title": "Mask - Couple Safety Expansion"
+    },
+    "inputs": {
+      "mask": [
+        "21",
+        0
+      ],
+      "expand": 24,
+      "tapered_corners": true
+    }
+  },
+  "30": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Input - Approved Sky Recovery Mask"
+    },
+    "inputs": {
+      "image": "weather_recovery/masks/sky_recovery_mask.png"
+    }
+  },
+  "31": {
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Mask - Sky Recovery"
+    },
+    "inputs": {
+      "image": [
+        "30",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "40": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Input - Approved Mountain Recovery Mask"
+    },
+    "inputs": {
+      "image": "weather_recovery/masks/mountain_recovery_mask.png"
+    }
+  },
+  "41": {
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Mask - Mountain Recovery"
+    },
+    "inputs": {
+      "image": [
+        "40",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "50": {
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Model - Inpainting Checkpoint"
+    },
+    "inputs": {
+      "ckpt_name": "weather-recovery-inpaint.safetensors"
+    }
+  },
+  "60": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Prompt - Sky Recovery"
+    },
+    "inputs": {
+      "clip": [
+        "50",
+        1
+      ],
+      "text": "commercial Lijiang wedding photography, natural clear blue sky after bad weather, soft high-altitude atmosphere, realistic daylight, subtle white clouds, believable horizon transition, professional wedding studio post-production, preserve original foreground and couple"
+    }
+  },
+  "61": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt - Sky Recovery"
+    },
+    "inputs": {
+      "clip": [
+        "50",
+        1
+      ],
+      "text": "changed bride, changed groom, altered face, altered body, altered pose, altered wedding dress, altered suit, altered hands, altered veil, altered bouquet, artificial sky, fantasy clouds, oversaturated blue, harsh cutout edges, halos, low quality, cartoon, painting, text, watermark"
+    }
+  },
+  "62": {
+    "class_type": "VAEEncodeForInpaint",
+    "_meta": {
+      "title": "Latent - Sky Inpaint Region"
+    },
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "50",
+        2
+      ],
+      "mask": [
+        "31",
+        0
+      ],
+      "grow_mask_by": 8
+    }
+  },
+  "63": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Generate - Sky Recovery Candidate"
+    },
+    "inputs": {
+      "model": [
+        "50",
+        0
+      ],
+      "positive": [
+        "60",
+        0
+      ],
+      "negative": [
+        "61",
+        0
+      ],
+      "latent_image": [
+        "62",
+        0
+      ],
+      "seed": 431071001,
+      "control_after_generate": "increment",
+      "steps": 28,
+      "cfg": 5.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.82
+    }
+  },
+  "64": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Decode - Sky Recovery Candidate"
+    },
+    "inputs": {
+      "samples": [
+        "63",
+        0
+      ],
+      "vae": [
+        "50",
+        2
+      ]
+    }
+  },
+  "65": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Safety - Restore Original Couple After Sky Pass"
+    },
+    "inputs": {
+      "destination": [
+        "64",
+        0
+      ],
+      "source": [
+        "10",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "22",
+        0
+      ]
+    }
+  },
+  "70": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Prompt - Jade Dragon Snow Mountain Recovery"
+    },
+    "inputs": {
+      "clip": [
+        "50",
+        1
+      ],
+      "text": "commercial Lijiang wedding photography, Jade Dragon Snow Mountain visible in the distance, realistic snow mountain ridgeline, natural atmospheric haze, correct distant scale, soft depth, coherent with recovered sky, subtle and believable scenic recovery, professional wedding studio post-production"
+    }
+  },
+  "71": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt - Mountain Recovery"
+    },
+    "inputs": {
+      "clip": [
+        "50",
+        1
+      ],
+      "text": "generic fantasy mountain, huge mountain, sharp cutout, wrong perspective, postcard background, changed bride, changed groom, altered face, altered clothing, altered hands, mountain covering couple, fake snow, oversharpened, low quality, painting, text, watermark"
+    }
+  },
+  "72": {
+    "class_type": "VAEEncodeForInpaint",
+    "_meta": {
+      "title": "Latent - Mountain Inpaint Region"
+    },
+    "inputs": {
+      "pixels": [
+        "65",
+        0
+      ],
+      "vae": [
+        "50",
+        2
+      ],
+      "mask": [
+        "41",
+        0
+      ],
+      "grow_mask_by": 6
+    }
+  },
+  "73": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Generate - Mountain Recovery Candidate"
+    },
+    "inputs": {
+      "model": [
+        "50",
+        0
+      ],
+      "positive": [
+        "70",
+        0
+      ],
+      "negative": [
+        "71",
+        0
+      ],
+      "latent_image": [
+        "72",
+        0
+      ],
+      "seed": 431071101,
+      "control_after_generate": "increment",
+      "steps": 32,
+      "cfg": 5.0,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.76
+    }
+  },
+  "74": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Decode - Mountain Recovery Candidate"
+    },
+    "inputs": {
+      "samples": [
+        "73",
+        0
+      ],
+      "vae": [
+        "50",
+        2
+      ]
+    }
+  },
+  "75": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Safety - Restore Original Couple After Mountain Pass"
+    },
+    "inputs": {
+      "destination": [
+        "74",
+        0
+      ],
+      "source": [
+        "10",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "22",
+        0
+      ]
+    }
+  },
+  "80": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Output - Weather Recovery Review Candidate"
+    },
+    "inputs": {
+      "images": [
+        "75",
+        0
+      ],
+      "filename_prefix": "weather_recovery_v1/review_candidate"
+    }
+  },
+  "81": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Output - Sky Pass Debug"
+    },
+    "inputs": {
+      "images": [
+        "65",
+        0
+      ],
+      "filename_prefix": "weather_recovery_v1/debug_sky_pass"
+    }
+  },
+  "82": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Output - Original Couple Mask Preview"
+    },
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "filename_prefix": "weather_recovery_v1/debug_couple_mask"
+    }
+  }
+}

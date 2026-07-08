@@ -1,0 +1,77 @@
+{
+  "workflow_id": "weather-recovery-v1",
+  "version": "1.0.0",
+  "status": "production-ready-mvp",
+  "product_area": "Weather Recovery",
+  "entrypoint": "weather_recovery_v1_api.json",
+  "format": "comfyui-api-prompt",
+  "primary_goal": "Recover sky and Jade Dragon Snow Mountain while preserving the real bride and groom.",
+  "safety_model": "Mask-first generation with original couple pixels restored after every generative pass.",
+  "operator_inputs": [
+    {
+      "name": "source.png",
+      "node": "10",
+      "description": "Original wedding photo. Must never be overwritten."
+    },
+    {
+      "name": "couple_protection_mask.png",
+      "node": "20",
+      "description": "White editable-lock area covering bride, groom, faces, hair, veil, bouquet, hands, dress, suit, jewelry, and safety margin."
+    },
+    {
+      "name": "sky_recovery_mask.png",
+      "node": "30",
+      "description": "White sky area eligible for recovery. Must exclude the couple and foreground."
+    },
+    {
+      "name": "mountain_recovery_mask.png",
+      "node": "40",
+      "description": "White distant mountain/horizon area eligible for recovery. Must exclude the couple and foreground."
+    }
+  ],
+  "model_slots": [
+    {
+      "role": "inpainting_checkpoint",
+      "node": "50",
+      "default_name": "weather-recovery-inpaint.safetensors",
+      "expected_capability": "High-quality photographic inpainting. Use a Flux Kontext, FLUX.1 Fill, SDXL inpainting, or studio-approved equivalent checkpoint."
+    }
+  ],
+  "required_comfyui_nodes": [
+    "LoadImage",
+    "ImageToMask",
+    "GrowMask",
+    "CheckpointLoaderSimple",
+    "CLIPTextEncode",
+    "VAEEncodeForInpaint",
+    "KSampler",
+    "VAEDecode",
+    "ImageCompositeMasked",
+    "SaveImage"
+  ],
+  "quality_gates": [
+    "Mask QA must pass before running the workflow.",
+    "The couple-protection mask must cover every identity-critical pixel plus a safety margin.",
+    "The sky and mountain masks must not overlap the couple-protection mask.",
+    "After generation, compare original and candidate inside the couple-protection mask.",
+    "Human studio review is required before export."
+  ],
+  "outputs": [
+    {
+      "node": "80",
+      "name": "review_candidate",
+      "description": "Main weather-recovered candidate for studio review."
+    },
+    {
+      "node": "81",
+      "name": "debug_sky_pass",
+      "description": "Intermediate candidate after sky recovery and couple restoration."
+    },
+    {
+      "node": "82",
+      "name": "debug_couple_mask",
+      "description": "Mask artifact for audit and troubleshooting."
+    }
+  ],
+  "failure_policy": "If the couple mask is uncertain, the mountain placement is implausible, or the candidate changes identity-critical pixels, reject the AI output and send the image to manual retouching."
+}

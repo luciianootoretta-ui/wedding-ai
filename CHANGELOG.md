@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format follows a practical startup changelog style. Dates use YYYY-MM-DD.
 
+## [0.1.1] - 2026-07-08
+
+### Added
+
+- Added the first production-ready ComfyUI Weather Recovery V1 workflow bundle.
+- Added a mask-first ComfyUI API prompt for sky recovery and Jade Dragon Snow Mountain recovery.
+- Added workflow manifest with required inputs, model slot, quality gates, outputs, and failure policy.
+- Documented the V1 safety contract: restore original couple pixels after every generative pass.
+
 ## [0.1.0] - 2026-07-06
 
 ### Added
@@ -17,4 +26,3 @@ The format follows a practical startup changelog style. Dates use YYYY-MM-DD.
 - Added dataset strategy for Lijiang-specific wedding recovery.
 - Added phased roadmap from foundation to commercial MVP and expansion.
 - Added execution TODO list.
-

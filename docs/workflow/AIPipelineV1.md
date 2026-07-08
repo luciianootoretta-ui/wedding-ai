@@ -844,6 +844,8 @@ None.
 
 This mapping describes how the pipeline can be represented in ComfyUI. Exact node names may vary by installed custom node packs.
 
+The first production workflow bundle is located at `workflow/comfyui/weather-recovery/v1/`. It is intentionally mask-first: operator-approved protection, sky, and mountain masks are required before generation, and original couple pixels are restored after every generative pass.
+
 | Pipeline Node | ComfyUI Mapping | Notes |
 | --- | --- | --- |
 | Input Image | Load Image | Load original source image. |

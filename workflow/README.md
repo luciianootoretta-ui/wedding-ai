@@ -2,6 +2,10 @@
 
 Workflow orchestration workspace.
 
+## Current Production Workflow
+
+- [Weather Recovery V1 ComfyUI workflow](comfyui/weather-recovery/v1/README.md)
+
 Planned responsibility:
 
 - Image processing job definitions.
@@ -9,5 +13,4 @@ Planned responsibility:
 - Human review state transitions.
 - Batch production workflow planning.
 
-Business logic is intentionally not implemented yet.
-
+Business logic is intentionally staged behind the production AI workflow contract.

@@ -69,6 +69,7 @@
 
 ## MVP Workflow
 
+- [x] Build first production-ready ComfyUI Weather Recovery workflow.
 - [ ] Design internal upload flow.
 - [ ] Design before/after review flow.
 - [ ] Design output status lifecycle.
@@ -96,4 +97,3 @@
 - [ ] Define service-level expectations.
 - [ ] Prepare legal and data protection documents.
 - [ ] Prepare commercial demo examples with approved rights.
-
