@@ -148,3 +148,41 @@ These must not dilute the MVP focus.
 - Localize for Lijiang, then expand to other scenic wedding markets.
 - Treat data permission and customer trust as core infrastructure.
 
+# Core Architecture Principles
+
+1. Never bind the product to a specific AI model.
+
+The product must be able to replace AI engines without redesigning the system.
+
+2. Models are replaceable. Data is forever.
+
+The company's permanent assets are:
+- datasets
+- prompts
+- workflows
+- run history
+- QA results
+- AI Memory
+
+AI models are only interchangeable engines.
+
+3. Every experiment becomes knowledge.
+
+Every execution must create a run record.
+
+Failed runs are valuable.
+
+Every test should improve the platform.
+
+4. Adapter First Architecture
+
+Every AI provider must be accessed through an adapter.
+
+Examples:
+
+- ComfyUI Adapter
+- OpenAI Images Adapter
+- Flux Adapter
+- Future Adapter
+
+The product must never directly depend on a specific model.
